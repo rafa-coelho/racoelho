@@ -5,6 +5,7 @@ import { challengeService } from '@/lib/services/challenge.service'
 import { projectService } from '@/lib/services/project.service'
 import { salesService } from '@/lib/services/sales.service'
 import { vagaService } from '@/lib/services/vaga.service'
+import { TOOL_PAGES } from '@/lib/tools'
 
 export const revalidate = 900
 
@@ -35,6 +36,8 @@ export async function GET() {
   add('/setup')
   add('/newsletter')
   add('/comunidade')
+  add('/ferramentas')
+  TOOL_PAGES.filter((t) => t.path.startsWith('/')).forEach((t) => add(t.path))
   add('/vagas', undefined, '0.6')
 
   // Posts

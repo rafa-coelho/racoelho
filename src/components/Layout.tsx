@@ -23,6 +23,7 @@ const navigation = [
   { name: 'Produtos', href: '/projetos' },
   { name: 'Blog', href: '/posts' },
   { name: 'Desafios', href: '/listas/desafios' },
+  { name: 'Ferramentas', href: '/ferramentas' },
   { name: 'Trabalhe comigo', href: '/trabalhe-comigo' },
 ];
 
@@ -31,6 +32,7 @@ const secondaryNavigation = [
   { name: 'Setup', href: '/setup' },
   { name: 'Vagas', href: '/vagas' },
   { name: 'Comunidade', href: '/comunidade' },
+  { name: 'Newsletter', href: '/newsletter' },
 ];
 
 function isActivePath(pathname: string | null, href: string) {

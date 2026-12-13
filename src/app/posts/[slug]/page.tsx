@@ -106,6 +106,17 @@ export default async function PostPage({ params }: PostPageProps) {
     .slice(0, 3)
     .map(({ p }) => p);
 
+  // Série: títulos com "(Parte N)" e o mesmo começo ganham a navegação entre as partes.
+  const seriesOf = (title: string) => title.match(/^(.*?)\s*\(Parte (\d+)\)/);
+  const current = seriesOf(post.title);
+  const series = current
+    ? allPosts
+        .map((p) => ({ slug: p.slug, title: p.title, match: seriesOf(p.title) }))
+        .filter((p) => p.match?.[1] === current[1])
+        .sort((a, b) => Number(a.match![2]) - Number(b.match![2]))
+        .map(({ slug, title }) => ({ slug, title }))
+    : [];
+
   const promo = pickPromoProduct(post, await projectService.getAllProjects([], false));
 
   const isDraft = post.status !== 'published';
@@ -138,7 +149,7 @@ export default async function PostPage({ params }: PostPageProps) {
           ],
         })}
       </script>
-      <BlogPostContent post={post as ContentItem} related={related} promo={promo} />
+      <BlogPostContent post={post as ContentItem} related={related} promo={promo} series={series} />
     </>
   );
 }

@@ -16,6 +16,7 @@ import { useAds } from '@/hooks/use-ads';
 import { SlotType } from '@/lib/services/adOrchestrator';
 import { useFeatureFlags } from '@/hooks/use-feature-flag';
 import ShareButtons from './ShareButtons';
+import { toolForPost } from '@/lib/tools';
 import { useViewTracking } from '@/hooks/use-view-tracking';
 import { Eyebrow, NewsletterForm, RcImage, Tag, cardClasses, formatShortDate } from '@/components/rc';
 import { useReadingProgress } from '@/hooks/use-reading-progress';
@@ -28,10 +29,12 @@ interface BlogPostContentProps {
   post: ContentItem;
   related?: ContentMeta[];
   promo?: ProjectMeta | null;
+  series?: { slug: string; title: string }[];
 }
 
-export default function BlogPostContent({ post, related = [], promo = null }: BlogPostContentProps) {
+export default function BlogPostContent({ post, related = [], promo = null, series = [] }: BlogPostContentProps) {
   const readingTime = calculateReadingTime(post.content);
+  const tool = toolForPost(post.slug);
   const [postUrl, setPostUrl] = useState('');
   const headings = useMemo(() => extractHeadings(post.content), [post.content]);
 
@@ -109,7 +112,35 @@ export default function BlogPostContent({ post, related = [], promo = null }: Bl
             <RcImage src={post.coverImage} alt="" ratio="16/9" className="mt-6 rounded-rc-card border border-rc-border-card md:mt-[30px]" />
           )}
 
+          {series.length > 1 && (
+            <nav aria-label="Partes desta série" className="mt-6 rounded-rc-card border border-rc-border-card bg-rc-surface p-[18px]">
+              <Eyebrow>Série</Eyebrow>
+              <ol className="mt-3 flex flex-col gap-2">
+                {series.map((part) => (
+                  <li key={part.slug} className="text-[14.5px] leading-[1.45]">
+                    {part.slug === post.slug ? (
+                      <span aria-current="page" className="font-semibold text-rc-ink">{part.title}</span>
+                    ) : (
+                      <Link href={`/posts/${part.slug}`} className="text-rc-ink-3 hover:text-rc-blue-link">{part.title}</Link>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
+
           <MarkdownRenderer content={post.content} className="mt-1 md:mt-2" />
+
+          {tool && (
+            <Link
+              href={tool.path}
+              className="mt-8 block rounded-rc-card border border-rc-green-border-strong bg-rc-green-surface p-5 transition-colors hover:border-rc-green"
+            >
+              <Eyebrow className="text-rc-green">Testa na prática</Eyebrow>
+              <span className="mt-2 block text-[17px] font-semibold tracking-[-.02em] text-rc-ink">{tool.name} →</span>
+              <span className="mt-1.5 block text-[14px] leading-[1.55] text-rc-ink-3">Mexe nos controles e vê o que acontece, direto no navegador.</span>
+            </Link>
+          )}
 
           {/* Anúncio no artigo */}
           {flags.ads && !adsLoading && placements['inline'] && (

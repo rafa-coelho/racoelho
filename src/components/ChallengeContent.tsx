@@ -14,6 +14,7 @@ import { useFeatureFlags } from '@/hooks/use-feature-flag';
 import ShareButtons from './ShareButtons';
 import { useViewTracking } from '@/hooks/use-view-tracking';
 import { Eyebrow, Pill, RcImage, cardClasses, formatShortDate, pad2 } from '@/components/rc';
+import { NewsletterForm } from '@/components/rc';
 import { DIFFICULTY_LABEL } from '@/lib/types';
 import { ChallengeCriteria, ChallengeDeliverables } from '@/components/challenges/ChallengeSections';
 import ChallengeSubmission from '@/components/challenges/ChallengeSubmission';
@@ -170,14 +171,8 @@ export default function ChallengeContent({ challenge }: ChallengeContentProps) {
             {flags.newsletter && (
               <div className="rounded-rc-card border border-rc-green-border-strong bg-rc-green-surface p-5">
                 <div className="text-[17px] font-semibold tracking-[-.02em] text-rc-ink">Newsletter</div>
-                <p className="mt-2.5 text-sm leading-[1.6] text-rc-ink-3">Receba novos desafios e conteúdo direto no seu email.</p>
-                <TrackedLink
-                  href="/newsletter"
-                  label="Assinar newsletter"
-                  className="mt-3.5 flex h-11 w-full items-center justify-center rounded-[10px] bg-rc-green text-[14.5px] font-semibold text-rc-canvas transition-colors hover:bg-rc-green-hover"
-                >
-                  Assinar newsletter
-                </TrackedLink>
+                <p className="mt-2.5 text-sm leading-[1.6] text-rc-ink-3">Desafio novo e os problemas de arquitetura que aparecem nos meus projetos, no teu email.</p>
+                <NewsletterForm layout="stacked" submitLabel="Inscrever" source="challenge" className="mt-3.5" />
               </div>
             )}
 
