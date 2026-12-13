@@ -10,6 +10,7 @@ export const revalidate = 0;
 export const metadata: Metadata = {
   title: 'Comunidade',
   description: 'Entre na comunidade Racoelho no Discord. Teste o jogo, jogue com a galera e troque ideia sobre dev, games e tech.',
+  alternates: { canonical: '/comunidade' },
 };
 
 export default async function ComunidadePage() {

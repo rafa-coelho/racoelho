@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Allow: /api/assets-proxy/
+Disallow: /admin
+Disallow: /api/
+
+Sitemap: https://racoelho.com.br/sitemap.xml

@@ -8,7 +8,8 @@ import { BLOG_NAME } from '@/lib/config/constants';
 
 export const metadata: Metadata = {
   title: 'Links',
-  description: 'Todos os meus links e redes sociais em um só lugar',
+  description: 'Os links do Rafael Coelho (@racoelhoo): conteúdo mais recente, blog, newsletter, desafios de programação e os apps que eu criei.',
+  alternates: { canonical: '/links' },
 };
 
 export default async function LinksPage() {

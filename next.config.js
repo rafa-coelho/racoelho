@@ -19,6 +19,11 @@ const nextConfig = {
         destination: 'https://racoelho.com.br/:path*',
         permanent: true,
       },
+      // URLs antigas que o Google ainda tenta
+      { source: '/blog', destination: '/posts', permanent: true },
+      { source: '/blog/:slug', destination: '/posts/:slug', permanent: true },
+      // /ebooks/* redirecionava por JavaScript; agora é 308 de verdade
+      { source: '/ebooks/:slug', destination: '/venda/:slug', permanent: true },
     ]
   },
 };

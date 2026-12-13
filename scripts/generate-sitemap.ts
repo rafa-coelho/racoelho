@@ -73,8 +73,15 @@ async function generate(): Promise<void> {
   writeFileSync('public/sitemap.xml', formatted);
   console.log('Sitemap gerado com sucesso!');
 
-  const robotsTxt = `User-agent: * 
-Sitemap: ${BLOG_URL}/sitemap.xml`;
+  // Mantenha igual ao public/robots.txt versionado.
+  const robotsTxt = `User-agent: *
+Allow: /
+Allow: /api/assets-proxy/
+Disallow: /admin
+Disallow: /api/
+
+Sitemap: ${BLOG_URL}/sitemap.xml
+`;
   writeFileSync('public/robots.txt', robotsTxt);
   console.log('Robots.txt gerado com sucesso!');
 }

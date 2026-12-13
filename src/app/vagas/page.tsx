@@ -4,7 +4,7 @@ import VagasContent from '@/components/VagasContent';
 import { BLOG_NAME, SITE_URL } from '@/lib/config/constants';
 
 export const metadata: Metadata = {
-  title: `Vagas & Indicações | ${BLOG_NAME}`,
+  title: 'Vagas & Indicações',
   description:
     'Vagas abertas para indicação. Conhece alguém bom? Me indica aqui que eu levo adiante — sem redirect.',
   alternates: { canonical: `${SITE_URL}/vagas` },

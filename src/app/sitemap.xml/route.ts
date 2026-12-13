@@ -4,6 +4,7 @@ import { contentService } from '@/lib/services/content.service'
 import { challengeService } from '@/lib/services/challenge.service'
 import { projectService } from '@/lib/services/project.service'
 import { salesService } from '@/lib/services/sales.service'
+import { vagaService } from '@/lib/services/vaga.service'
 
 export const revalidate = 900
 
@@ -32,6 +33,9 @@ export async function GET() {
   add('/trabalhe-comigo')
   add('/links')
   add('/setup')
+  add('/newsletter')
+  add('/comunidade')
+  add('/vagas', undefined, '0.6')
 
   // Posts
   posts.forEach((p) => add(`/posts/${p.slug}`, p.date))
@@ -41,6 +45,10 @@ export async function GET() {
   projects.forEach((p) => add(`/projetos/${p.slug}`, p.date))
   // Sales pages
   sales.forEach((s) => add(`/venda/${s}`))
+  // Vagas (arquivos locais)
+  try {
+    vagaService.getAllSlugs().forEach((s) => add(`/vagas/${s}`, undefined, '0.5'))
+  } catch {}
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
   <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

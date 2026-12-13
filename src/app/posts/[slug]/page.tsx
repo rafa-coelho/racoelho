@@ -1,3 +1,4 @@
+import { metaDescription } from '@/lib/seo';
 import { ContentItem } from '@/lib/api';
 import { contentService } from '@/lib/services/content.service';
 import BlogPostContent from '@/components/BlogPostContent';
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
     };
   }
 
-  const description = post.excerpt || post.content.substring(0, 160);
+  const description = metaDescription(post.excerpt || post.content);
 
   return {
     title: post.title,
