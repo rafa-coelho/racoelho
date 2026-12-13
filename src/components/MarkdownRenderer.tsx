@@ -42,8 +42,9 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, className 
       className={cn('markdown-content text-rc-article-m text-rc-ink-3 md:text-rc-article', className)}
       remarkPlugins={[remarkGfm]}
       components={{
+        // O título já é o h1 da página: um "# " no markdown vira h2, com o mesmo visual.
         h1: ({ node, ...props }) => (
-          <h1 className="mt-8 text-[26px] font-semibold tracking-[-.03em] text-rc-ink md:mt-10 md:text-[34px]" {...props} />
+          <h2 className="mt-8 text-[26px] font-semibold tracking-[-.03em] text-rc-ink md:mt-10 md:text-[34px]" {...props} />
         ),
         h2: ({ node, children, ...props }) => (
           <h2

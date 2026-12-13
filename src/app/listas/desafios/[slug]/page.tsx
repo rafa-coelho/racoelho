@@ -1,3 +1,4 @@
+import { metaDescription } from '@/lib/seo';
 import { ContentItem } from '@/lib/api';
 import { challengeService } from '@/lib/services/challenge.service';
 import ChallengeContent from '@/components/ChallengeContent';
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: ChallengePageProps): Promise<
     };
   }
 
-  const description = challenge.excerpt || challenge.content.substring(0, 160);
+  const description = metaDescription(challenge.excerpt || challenge.content);
 
   return {
     title: challenge.title,

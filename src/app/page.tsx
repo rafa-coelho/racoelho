@@ -1,10 +1,21 @@
 import type { Metadata } from 'next';
-import { BLOG_NAME, DESCRIPTION, SITE_URL } from '@/lib/config/constants';
+import { BLOG_NAME, DESCRIPTION } from '@/lib/config/constants';
+
+const HOME_TITLE = 'Rafael Coelho (Racoelho): arquitetura de software e dev';
 
 export const metadata: Metadata = {
-  title: BLOG_NAME,
+  // absolute: o nome já está no título, sem o "| Racoelho" do template
+  title: { absolute: HOME_TITLE },
   description: DESCRIPTION,
-  alternates: { canonical: SITE_URL },
+  alternates: { canonical: '/' },
+  openGraph: {
+    title: HOME_TITLE,
+    description: DESCRIPTION,
+    url: '/',
+    siteName: BLOG_NAME,
+    locale: 'pt_BR',
+    type: 'website',
+  },
 };
 import HomeContent from '@/components/HomeContent';
 import { getLatestYoutubeVideos } from '@/lib/services/youtube.service';

@@ -120,9 +120,13 @@ export default function EditLinkItemPage() {
                 value={type}
                 onChange={e => setType(e.target.value)}
               >
-                <option value="link">Link</option>
-                <option value="highlight">Destaque</option>
+                <option value="link">Link (atalho do site)</option>
+                <option value="highlight">Destaque (app, com descrição)</option>
               </select>
+              <p className="mt-1.5 text-[12.5px] leading-[1.45] text-rc-ink-5">
+                Em /links: os links vêm primeiro, na ordem do campo Ordem, e o primeiro fica azul.
+                Os destaques aparecem depois, no bloco &quot;Apps que eu criei&quot;, com a descrição.
+              </p>
             </div>
 
             <div>

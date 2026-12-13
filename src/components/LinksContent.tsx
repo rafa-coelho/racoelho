@@ -126,11 +126,12 @@ function SmartLink({ href, className, children }: { href: string; className?: st
 }
 
 export default function LinksContent({ socialLinks, linkItems, videos = [], posts = [], challenges = [] }: LinksContentProps) {
+  // Tudo vem do admin (/admin/links): ordem, tipo e visibilidade.
+  // "Link" = atalhos do site (blog, newsletter, desafios...), na ordem do admin; o primeiro ganha o azul.
+  // "Destaque" = apps/projetos, com descrição, num bloco próprio logo abaixo.
   const highlightItems = linkItems.filter(item => item.type === 'highlight');
-  const regularLinks = linkItems.filter(item => item.type === 'link');
-  // Destaques primeiro; o primeiro destaque recebe o tratamento azul.
-  const buttons = [...highlightItems, ...regularLinks];
-  const blueTitle = highlightItems[0]?.title;
+  const regularLinks = linkItems.filter(item => item.type !== 'highlight');
+  const blueTitle = regularLinks[0]?.title;
 
   // Ordenar conteúdos por score: prioridade de tipo + bonus por recência
   const typePriority = { video: 3, post: 2, challenge: 1 };
@@ -154,7 +155,95 @@ export default function LinksContent({ socialLinks, linkItems, videos = [], post
     return scoreB - scoreA;
   });
 
-  const hasContent = contentItems.length > 0;
+  // O mais recente (por data, qualquer tipo) sobe para o topo: quem chega de um Reel quer ver o que acabou de sair.
+  const dateOf = (item: (typeof contentItems)[number]) =>
+    new Date(item.kind === 'video' ? (item.data as YoutubeVideo).published : (item.data as ContentMeta).date).getTime() || 0;
+  const latest = contentItems.length > 0 ? contentItems.reduce((a, b) => (dateOf(b) > dateOf(a) ? b : a)) : null;
+  const otherContent = contentItems.filter((item) => item !== latest);
+  const hasContent = otherContent.length > 0;
+
+  const renderButton = (item: LinkTreeItem, blue: boolean) => {
+    const { icon: Icon, tone } = resolveLinkIcon(item);
+    return (
+      <SmartLink
+        key={`${item.type}-${item.title}`}
+        href={item.url}
+        className={cardClasses({
+          tone: blue ? 'blue' : 'neutral',
+          interactive: true,
+          className: 'flex min-h-[56px] items-center gap-[13px] px-4 py-2.5 text-left',
+        })}
+      >
+        {item.image ? (
+          <RcImage src={item.image} alt="" ratio="1/1" className="w-[34px] shrink-0 rounded-[10px]" imgClassName="object-contain" />
+        ) : (
+          <span className={cn('grid h-[34px] w-[34px] shrink-0 place-items-center rounded-[10px]', iconToneClasses[tone])}>
+            <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+          </span>
+        )}
+        <span className="min-w-0 flex-1">
+          <span className="block text-[15.5px] font-medium text-rc-ink">{item.title}</span>
+          {item.type === 'highlight' && item.description && (
+            <span className="mt-0.5 block text-[13px] leading-[1.45] text-rc-ink-4">{item.description}</span>
+          )}
+        </span>
+        <ChevronRight className="h-4 w-4 shrink-0 text-rc-ink-6" aria-hidden="true" />
+      </SmartLink>
+    );
+  };
+
+  function renderContentCard(item: (typeof contentItems)[number], wide = false) {
+    // wide: card do topo, sempre na horizontal (thumb + texto)
+    const layout = wide ? 'flex items-center overflow-hidden' : 'flex items-center overflow-hidden sm:flex-col sm:items-stretch';
+    const thumb = wide ? 'ml-3 w-[108px] shrink-0 rounded-[8px]' : 'ml-3 w-[108px] shrink-0 rounded-[8px] sm:ml-0 sm:w-full sm:rounded-none';
+    if (item.kind === 'video') {
+      const video = item.data as YoutubeVideo;
+      return (
+        <a
+          key={`video-${video.id}`}
+          href={video.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cardClasses({ tone: wide ? 'blue' : 'neutral', interactive: true, className: layout })}
+        >
+          <RcImage src={video.thumbnail} alt="" ratio="16/9" className={thumb} />
+          <div className="min-w-0 flex-1 p-3.5 sm:p-4">
+            <span className="font-mono text-[9.5px] uppercase tracking-[.1em] text-rc-red">YouTube</span>
+            <p className="mt-2 line-clamp-2 text-[15.5px] font-semibold leading-[1.35] text-rc-ink">{video.title}</p>
+          </div>
+        </a>
+      );
+    }
+    const content = item.data as ContentMeta;
+    const isPost = item.kind === 'post';
+    const tags = content.tags || [];
+    return (
+      <Link
+        key={`${item.kind}-${content.slug}`}
+        href={`/${isPost ? 'posts' : 'listas/desafios'}/${content.slug}`}
+        className={cardClasses({ tone: wide ? 'blue' : 'neutral', interactive: true, className: layout })}
+      >
+        <RcImage src={content.coverImage} alt="" ratio="16/9" className={thumb} />
+        <div className="min-w-0 flex-1 p-3.5 sm:p-4">
+          <span className={cn('font-mono text-[9.5px] uppercase tracking-[.1em]', isPost ? 'text-rc-blue-link' : 'text-rc-green')}>
+            {isPost ? 'Post' : 'Desafio'}
+          </span>
+          <p className="mt-2 line-clamp-2 text-[15.5px] font-semibold leading-[1.35] text-rc-ink">{content.title}</p>
+          {content.date && <div className="mt-2 font-mono text-[10.5px] text-rc-ink-5">{formatShortDate(content.date)}</div>}
+          {!wide && tags.length > 0 && (
+            <div className="mt-3 hidden flex-wrap gap-1.5 sm:flex">
+              {tags.slice(0, 2).map((tag) => (
+                <Tag key={tag} className={isPost ? undefined : 'border-rc-green-border-strong text-rc-green'}>
+                  {tag}
+                </Tag>
+              ))}
+              {tags.length > 2 && <Tag className="text-rc-ink-5">+{tags.length - 2}</Tag>}
+            </div>
+          )}
+        </div>
+      </Link>
+    );
+  }
 
   return (
     <Layout>
@@ -172,7 +261,7 @@ export default function LinksContent({ socialLinks, linkItems, videos = [], post
           <h1 className="mt-4 text-2xl font-semibold tracking-[-.028em] text-rc-ink">Rafael Coelho</h1>
           <div className="mt-1.5 font-mono text-[12.5px] text-rc-blue-link">@racoelhoo</div>
           <p className="mt-[11px] max-w-[32ch] text-[15px] leading-[1.6] text-rc-ink-3 [text-wrap:pretty]">
-            Fullstack Developer • Tech Content Creator
+            Dev full-stack (C#/.NET e React). Falo de arquitetura de software e dos bastidores dos apps que eu crio.
           </p>
 
           {socialLinks.length > 0 && (
@@ -193,38 +282,25 @@ export default function LinksContent({ socialLinks, linkItems, videos = [], post
             </div>
           )}
 
-          {buttons.length > 0 && (
+          {latest && (
+            <div className="mt-6 w-full text-left">
+              <div className="mb-2 font-mono text-[10.5px] uppercase tracking-[.1em] text-rc-ink-5">Mais recente</div>
+              {renderContentCard(latest, true)}
+            </div>
+          )}
+
+          {regularLinks.length > 0 && (
             <div className="mt-6 flex w-full flex-col gap-2.5">
-              {buttons.map((item) => {
-                const { icon: Icon, tone } = resolveLinkIcon(item);
-                const blue = item.title === blueTitle;
-                return (
-                  <SmartLink
-                    key={`${item.type}-${item.title}`}
-                    href={item.url}
-                    className={cardClasses({
-                      tone: blue ? 'blue' : 'neutral',
-                      interactive: true,
-                      className: 'flex min-h-[56px] items-center gap-[13px] px-4 py-2.5 text-left',
-                    })}
-                  >
-                    {item.image ? (
-                      <RcImage src={item.image} alt="" ratio="1/1" className="w-[34px] shrink-0 rounded-[10px]" imgClassName="object-contain" />
-                    ) : (
-                      <span className={cn('grid h-[34px] w-[34px] shrink-0 place-items-center rounded-[10px]', iconToneClasses[tone])}>
-                        <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                      </span>
-                    )}
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-[15.5px] font-medium text-rc-ink">{item.title}</span>
-                      {item.type === 'highlight' && item.description && (
-                        <span className="mt-0.5 block text-[13px] leading-[1.45] text-rc-ink-4">{item.description}</span>
-                      )}
-                    </span>
-                    <ChevronRight className="h-4 w-4 shrink-0 text-rc-ink-6" aria-hidden="true" />
-                  </SmartLink>
-                );
-              })}
+              {regularLinks.map((item) => renderButton(item, item.title === blueTitle))}
+            </div>
+          )}
+
+          {highlightItems.length > 0 && (
+            <div className="mt-8 w-full text-left">
+              <div className="mb-2.5 font-mono text-[10.5px] uppercase tracking-[.1em] text-rc-ink-5">Apps que eu criei</div>
+              <div className="flex flex-col gap-2.5">
+                {highlightItems.map((item) => renderButton(item, false))}
+              </div>
             </div>
           )}
         </div>
@@ -234,59 +310,11 @@ export default function LinksContent({ socialLinks, linkItems, videos = [], post
       {hasContent && (
         <section className="mx-auto max-w-[720px] px-4 pb-10 md:px-8 md:pb-14">
           <div className="mb-3.5 flex items-center gap-3 md:mb-4 md:gap-4">
-            <h2 className="text-[17px] font-semibold tracking-[-.02em] text-rc-ink md:text-[19px]">Confira meus conteúdos</h2>
+            <h2 className="text-[17px] font-semibold tracking-[-.02em] text-rc-ink md:text-[19px]">Mais conteúdos</h2>
             <span className="h-px flex-1 bg-rc-border" aria-hidden="true" />
           </div>
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:gap-3">
-            {contentItems.map((item) => {
-              if (item.kind === 'video') {
-                const video = item.data as YoutubeVideo;
-                return (
-                  <a
-                    key={`video-${video.id}`}
-                    href={video.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={cardClasses({ interactive: true, className: 'flex items-center overflow-hidden sm:flex-col sm:items-stretch' })}
-                  >
-                    <RcImage src={video.thumbnail} alt="" ratio="16/9" className="ml-3 w-[108px] shrink-0 rounded-[8px] sm:ml-0 sm:w-full sm:rounded-none" />
-                    <div className="min-w-0 flex-1 p-3.5 sm:p-4">
-                      <span className="font-mono text-[9.5px] uppercase tracking-[.1em] text-rc-red">YouTube</span>
-                      <p className="mt-2 line-clamp-2 text-[15.5px] font-semibold leading-[1.35] text-rc-ink">{video.title}</p>
-                    </div>
-                  </a>
-                );
-              }
-              const content = item.data as ContentMeta;
-              const isPost = item.kind === 'post';
-              const tags = content.tags || [];
-              return (
-                <Link
-                  key={`${item.kind}-${content.slug}`}
-                  href={`/${isPost ? 'posts' : 'listas/desafios'}/${content.slug}`}
-                  className={cardClasses({ interactive: true, className: 'flex items-center overflow-hidden sm:flex-col sm:items-stretch' })}
-                >
-                  <RcImage src={content.coverImage} alt="" ratio="16/9" className="ml-3 w-[108px] shrink-0 rounded-[8px] sm:ml-0 sm:w-full sm:rounded-none" />
-                  <div className="min-w-0 flex-1 p-3.5 sm:p-4">
-                    <span className={cn('font-mono text-[9.5px] uppercase tracking-[.1em]', isPost ? 'text-rc-blue-link' : 'text-rc-green')}>
-                      {isPost ? 'Post' : 'Desafio'}
-                    </span>
-                    <p className="mt-2 line-clamp-2 text-[15.5px] font-semibold leading-[1.35] text-rc-ink">{content.title}</p>
-                    {content.date && <div className="mt-2 font-mono text-[10.5px] text-rc-ink-5">{formatShortDate(content.date)}</div>}
-                    {tags.length > 0 && (
-                      <div className="mt-3 hidden flex-wrap gap-1.5 sm:flex">
-                        {tags.slice(0, 2).map((tag) => (
-                          <Tag key={tag} className={isPost ? undefined : 'border-rc-green-border-strong text-rc-green'}>
-                            {tag}
-                          </Tag>
-                        ))}
-                        {tags.length > 2 && <Tag className="text-rc-ink-5">+{tags.length - 2}</Tag>}
-                      </div>
-                    )}
-                  </div>
-                </Link>
-              );
-            })}
+            {otherContent.map((item) => renderContentCard(item))}
           </div>
         </section>
       )}
