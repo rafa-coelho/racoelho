@@ -55,7 +55,7 @@ export function NewsletterForm({ withName = false, layout = 'inline', submitLabe
     return (
       <div role="status" className={cn('flex items-start gap-3 rounded-[11px] border border-rc-green-border-strong bg-rc-green-surface p-4', className)}>
         <Check className="mt-0.5 h-[18px] w-[18px] shrink-0 text-rc-green" aria-hidden="true" />
-        <p className="text-[14.5px] leading-[1.55] text-rc-ink-2">Confere seu email para confirmar a inscrição.</p>
+        <p className="text-[14.5px] leading-[1.55] text-rc-ink-2">Pronto, tu tá na lista!</p>
       </div>
     );
   }

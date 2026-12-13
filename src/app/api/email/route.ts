@@ -28,7 +28,31 @@ function validateEmailData(data: EmailData): string | null {
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const NAME_MAX = 100;
 
+// O RMQ Simulator (outro subdomínio) inscreve na mesma lista.
+const ALLOWED_ORIGINS = ['https://rmq.racoelho.com.br'];
+
+function corsHeaders(request: NextRequest): Record<string, string> {
+  const origin = request.headers.get('origin') || '';
+  if (!ALLOWED_ORIGINS.includes(origin)) return {};
+  return {
+    'Access-Control-Allow-Origin': origin,
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+    Vary: 'Origin',
+  };
+}
+
+export function OPTIONS(request: NextRequest) {
+  return new NextResponse(null, { status: 204, headers: corsHeaders(request) });
+}
+
 export async function POST(request: NextRequest) {
+  const response = await subscribe(request);
+  Object.entries(corsHeaders(request)).forEach(([key, value]) => response.headers.set(key, value));
+  return response;
+}
+
+async function subscribe(request: NextRequest) {
   try {
     let body: { email?: unknown; name?: unknown };
     try {

@@ -5,9 +5,9 @@ import { Eyebrow, NewsletterForm, cardClasses, formatShortDate, pad2 } from '@/c
 import type { NewsletterIssue } from '@/lib/services/newsletter-archive.service';
 
 const benefits = [
-  { title: 'Conteúdo exclusivo', text: 'Receba conteúdos que não são publicados no blog ou redes sociais.' },
-  { title: 'Prioridade em novidades', text: 'Seja o primeiro a saber sobre novos cursos, eventos e projetos.' },
-  { title: 'Sem spam', text: 'Apenas conteúdo relevante, sem flood de emails desnecessários.' },
+  { title: 'O problema antes do nome bonito', text: 'Fila, WebSocket, busca, notificação... eu conto onde o negócio apertou num projeto meu e como resolvi.' },
+  { title: 'Opinião de quem tá fazendo', text: 'O que eu penso sobre carreira de dev, IA e o que anda acontecendo na área.' },
+  { title: 'Sai quando quiser', text: 'Um clique e pronto, sem drama.' },
 ];
 
 export default function NewsletterContent({ issues = [] }: { issues?: NewsletterIssue[] }) {
@@ -21,10 +21,10 @@ export default function NewsletterContent({ issues = [] }: { issues?: Newsletter
           <div className="md:col-start-1 md:row-start-1">
             <Eyebrow className="text-rc-blue-soft md:text-[11.5px]">Newsletter</Eyebrow>
             <h1 className="mt-2.5 text-[32px] font-semibold leading-[1.12] tracking-[-.034em] text-rc-ink md:mt-3.5 md:text-rc-h1">
-              Conteúdo de dev direto no seu email
+              Arquitetura de software, contada por problema real
             </h1>
             <p className="mt-3 max-w-[46ch] text-base leading-[1.62] text-rc-ink-3 [text-wrap:pretty] md:mt-3.5 md:text-[18.5px] md:leading-[1.6]">
-              Receba conteúdos exclusivos sobre desenvolvimento, tecnologia e programação diretamente no seu email.
+              Eu crio meus próprios apps e jogos, e te mando por email os BOs que aparecem neles e como eu resolvo.
             </p>
           </div>
 

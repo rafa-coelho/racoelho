@@ -10,6 +10,7 @@ import { authorInfo } from '@/lib/config/constants';
 import { useFeatureFlags } from '@/hooks/use-feature-flag';
 import ShareButtons from './ShareButtons';
 import { ButtonLink, Eyebrow, Pill, RcImage, buttonClasses, cardClasses } from '@/components/rc';
+import { NewsletterForm } from '@/components/rc';
 import { ProjectIcon } from '@/components/projects/ProjectIcon';
 import { ProductCard } from '@/components/projects/ProductCard';
 import { ProductCta } from '@/components/projects/ProductCta';
@@ -312,15 +313,9 @@ export default function ProjectContent({ project, related = [] }: ProjectContent
               <div className="rounded-rc-card border border-rc-blue-border bg-rc-blue-surface p-5">
                 <h3 className="text-[17px] font-semibold tracking-[-.02em] text-rc-ink">Newsletter</h3>
                 <p className="mt-2.5 text-rc-small text-rc-ink-3">
-                  Receba novos projetos, artigos e desafios direto no seu email.
+                  Os problemas de arquitetura que aparecem nesses projetos, no teu email.
                 </p>
-                <TrackedLink
-                  href="/newsletter"
-                  label="Assinar newsletter"
-                  className={buttonClasses({ size: 'sm', className: 'mt-3.5 h-11 w-full rounded-[9px] text-[14.5px]' })}
-                >
-                  Assinar newsletter
-                </TrackedLink>
+                <NewsletterForm layout="stacked" submitLabel="Inscrever" source="project" className="mt-3.5" />
               </div>
             )}
           </div>
