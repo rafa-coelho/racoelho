@@ -19,6 +19,8 @@ const nextConfig = {
         destination: 'https://racoelho.com.br/:path*',
         permanent: true,
       },
+      // Simuladores tirados do ar até ficarem no nível do RMQ Simulator (temporário: 307)
+      { source: '/ferramentas/:path*', destination: '/projetos', permanent: false },
       // URLs antigas que o Google ainda tenta
       { source: '/blog', destination: '/posts', permanent: true },
       { source: '/blog/:slug', destination: '/posts/:slug', permanent: true },

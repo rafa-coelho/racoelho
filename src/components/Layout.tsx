@@ -23,7 +23,6 @@ const navigation = [
   { name: 'Produtos', href: '/projetos' },
   { name: 'Blog', href: '/posts' },
   { name: 'Desafios', href: '/listas/desafios' },
-  { name: 'Ferramentas', href: '/ferramentas' },
   { name: 'Trabalhe comigo', href: '/trabalhe-comigo' },
 ];
 
