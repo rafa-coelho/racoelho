@@ -28,6 +28,7 @@ const navigation = [
 
 // No desktop ficam no menu "Mais"; no celular, na mesma lista.
 const secondaryNavigation = [
+  { name: 'CLT x PJ', href: '/ferramentas/clt-x-pj' },
   { name: 'Setup', href: '/setup' },
   { name: 'Vagas', href: '/vagas' },
   { name: 'Comunidade', href: '/comunidade' },

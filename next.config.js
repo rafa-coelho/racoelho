@@ -20,7 +20,12 @@ const nextConfig = {
         permanent: true,
       },
       // Simuladores tirados do ar até ficarem no nível do RMQ Simulator (temporário: 307)
-      { source: '/ferramentas/:path*', destination: '/projetos', permanent: false },
+      ...['load-balancer', 'fila-com-retry', 'websocket-reconexao', 'jwt'].map((slug) => ({
+        source: `/ferramentas/${slug}`,
+        destination: '/projetos',
+        permanent: false,
+      })),
+      { source: '/ferramentas', destination: '/ferramentas/clt-x-pj', permanent: false },
       // URLs antigas que o Google ainda tenta
       { source: '/blog', destination: '/posts', permanent: true },
       { source: '/blog/:slug', destination: '/posts/:slug', permanent: true },

@@ -33,6 +33,7 @@ export async function GET() {
   add('/trabalhe-comigo')
   add('/links')
   add('/setup')
+  add('/ferramentas/clt-x-pj')
   add('/newsletter')
   add('/comunidade')
   add('/vagas', undefined, '0.6')
