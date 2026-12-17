@@ -19,6 +19,13 @@ const nextConfig = {
         destination: 'https://racoelho.com.br/:path*',
         permanent: true,
       },
+      // O amigo secreto antigo virou o Sorteia lá
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'secret-santa.racoelho.com.br' }],
+        destination: 'https://sorteiala.com.br/amigo-secreto',
+        permanent: true,
+      },
       // Simuladores tirados do ar até ficarem no nível do RMQ Simulator (temporário: 307)
       ...['load-balancer', 'fila-com-retry', 'websocket-reconexao', 'jwt'].map((slug) => ({
         source: `/ferramentas/${slug}`,
